@@ -2350,6 +2350,12 @@ Click No to disable Hardware Sensor feature.</value>
   <data name="Osd_Style_Panel" xml:space="preserve">
     <value>Panel</value>
   </data>
+  <data name="GPUPStateAutomationStepControl_Message" xml:space="preserve">
+    <value>Lock the discrete GPU to a performance state, or return it to Auto. P0 keeps the memory at its highest clock.</value>
+  </data>
+  <data name="GPUPStateAutomationStepControl_Title" xml:space="preserve">
+    <value>GPU P-State</value>
+  </data>
   <data name="OverclockDiscreteGPUAutomationStepControl_Message" xml:space="preserve">
     <value>Increase performance by overclocking discrete GPU.</value>
   </data>

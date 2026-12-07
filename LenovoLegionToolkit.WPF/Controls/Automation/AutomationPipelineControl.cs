@@ -590,6 +590,7 @@ public class AutomationPipelineControl : UserControl
                 BatteryAutomationStep s => new BatteryAutomationStepControl(s),
                 BatteryNightChargeAutomationStep s => new BatteryNightChargeAutomationStepControl(s),
                 DeactivateGPUAutomationStep s => new DeactivateGPUAutomationStepControl(s),
+                GPUPStateAutomationStep s => new GPUPStateAutomationStepControl(s),
                 DelayAutomationStep s => new DelayAutomationStepControl(s),
                 DisplayBrightnessAutomationStep s => new DisplayBrightnessAutomationStepControl(s),
                 DpiScaleAutomationStep s => new DpiScaleAutomationStepControl(s),

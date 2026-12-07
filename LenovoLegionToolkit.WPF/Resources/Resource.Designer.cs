@@ -6705,6 +6705,24 @@ namespace LenovoLegionToolkit.WPF.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Lock the discrete GPU to a performance state, or return it to Auto. P0 keeps the memory at its highest clock..
+        /// </summary>
+        public static string GPUPStateAutomationStepControl_Message {
+            get {
+                return ResourceManager.GetString("GPUPStateAutomationStepControl_Message", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to GPU P-State.
+        /// </summary>
+        public static string GPUPStateAutomationStepControl_Title {
+            get {
+                return ResourceManager.GetString("GPUPStateAutomationStepControl_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Increase performance by overclocking discrete GPU..
         /// </summary>
         public static string OverclockDiscreteGPUAutomationStepControl_Message {

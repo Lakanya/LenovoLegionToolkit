@@ -534,6 +534,16 @@ public class GPUController
         return await ApplyPStateAsync(pStateId).ConfigureAwait(false);
     }
 
+    public async Task<PStateApplyResult> SetPStateAsync(int pStateId, PStatePinMode pinMode)
+    {
+        var settings = IoCContainer.Resolve<ApplicationSettings>();
+        settings.Store.LockedPStateId = pStateId;
+        settings.Store.PStatePinMode = pinMode;
+        settings.SynchronizeStore();
+
+        return await ApplyPStateAsync(pStateId).ConfigureAwait(false);
+    }
+
     public async Task<PStateApplyResult> SetPStatePinModeAsync(PStatePinMode pinMode)
     {
         var settings = IoCContainer.Resolve<ApplicationSettings>();

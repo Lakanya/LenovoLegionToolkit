@@ -10,3 +10,10 @@ public enum DeactivateGPUAutomationStepState
     [Display(ResourceType = typeof(Resource), Name = "DeactivateGPUAutomationStepState_RestartGPU")]
     RestartGPU,
 }
+
+public enum GPUPStateAutomationStepState
+{
+    Auto,
+    P0Max,
+    P0NoPin,
+}

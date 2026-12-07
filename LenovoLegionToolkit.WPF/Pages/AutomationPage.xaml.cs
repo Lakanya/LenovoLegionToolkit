@@ -179,6 +179,7 @@ public partial class AutomationPage
             new FnLockAutomationStep(default),
             new CycleGodModePresetAutomationStep(),
             new GodModePresetAutomationStep(default),
+            new GPUPStateAutomationStep(default),
             new HardwareSensorsAutomationStep(default),
             new HDRAutomationStep(default),
             new AutoColorManagementAutomationStep(default),
