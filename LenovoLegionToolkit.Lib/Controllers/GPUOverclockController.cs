@@ -248,6 +248,14 @@ public class GPUOverclockController
     private const int FallbackMinVoltageMv = 700;
     private const int FallbackMaxVoltageMv = 1200;
 
+    // How far under the anchor's frequency a voltage cap/lock puts every point above the anchor. The driver's
+    // V/F curve moves with temperature in 7.5 MHz bins, by a different amount at each point: a curve flattened
+    // exactly at the anchor while the GPU was hot read 8 to 45 MHz above the anchor past it once the GPU had
+    // cooled to its in-game temperature, and the GPU then climbed to those points' voltage for one more bin,
+    // which left the cap's voltage almost unchanged (RTX 5070 Laptop, 950 mV cap: ~980 mV in play). A point
+    // under the anchor's frequency gives the GPU no reason to take its higher voltage.
+    private const int FlattenMarginMhz = 60;
+
     public ((int Min, int Max) Core, (int Min, int Max) Memory, (int Min, int Max) Voltage) GetRanges()
     {
         var (core, memory) = GetClockDeltaRangesMhz();
@@ -433,6 +441,7 @@ public class GPUOverclockController
             var anchorIndex = voltageMv > 0 ? FindCurvePoint(points, firstIndex, lastIndex, voltageMv) : -1;
             var anchorStockKhz = anchorIndex >= 0 ? GetStockFrequencyKhz(points, currentDeltas, anchorIndex) : 0;
             var anchorTargetKhz = anchorStockKhz + coreOffsetKhz;
+            var flattenTargetKhz = anchorTargetKhz - FlattenMarginMhz * 1000 * clockMultiplier;
 
             if (voltageMv > 0 && anchorIndex < 0)
                 Log.Instance.Trace($"No V/F curve point at or above {voltageMv} mV in the {firstIndex}..{lastIndex} range, voltage cap/lock not applied.");
@@ -453,12 +462,12 @@ public class GPUOverclockController
                 {
                     deltaKhz = coreOffsetKhz;
 
-                    if (anchorIndex >= 0)
+                    if (anchorIndex >= 0 && i > anchorIndex)
                     {
                         var stockFrequencyKhz = GetStockFrequencyKhz(points, currentDeltas, i);
-                        if (stockFrequencyKhz > anchorStockKhz)
+                        if (stockFrequencyKhz + coreOffsetKhz > flattenTargetKhz)
                         {
-                            deltaKhz = Math.Max(anchorTargetKhz - stockFrequencyKhz, minDeltaKhz);
+                            deltaKhz = Math.Max(flattenTargetKhz - stockFrequencyKhz, minDeltaKhz);
                             flattenedCount++;
                             flattenDepthKhz = Math.Min(flattenDepthKhz, deltaKhz - coreOffsetKhz);
                         }
@@ -471,7 +480,7 @@ public class GPUOverclockController
             GPUApi.SetClockBoostTable(gpu.Handle, new PrivateClockBoostTableV1(deltas), structVersion);
 
             if (anchorIndex >= 0)
-                Log.Instance.Trace($"Flattened V/F curve at point #{anchorIndex} ({points[anchorIndex].VoltageInMilliV} mV, {anchorTargetKhz / (1000 * clockMultiplier)} MHz): {flattenedCount} points, depth {flattenDepthKhz / (1000 * clockMultiplier)} MHz.");
+                Log.Instance.Trace($"Flattened V/F curve at point #{anchorIndex} ({points[anchorIndex].VoltageInMilliV} mV, {anchorTargetKhz / (1000 * clockMultiplier)} MHz): {flattenedCount} points above it at {flattenTargetKhz / (1000 * clockMultiplier)} MHz (margin {FlattenMarginMhz} MHz), depth {flattenDepthKhz / (1000 * clockMultiplier)} MHz.");
 
             var lockRequested = info.VoltageLockMv > 0 && anchorIndex >= 0;
             var lockApplied = SetVoltageLock(gpu.Handle, lockRequested ? points[anchorIndex].VoltageInMicroV : 0, lockRequested);
