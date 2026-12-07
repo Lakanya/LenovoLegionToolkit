@@ -9,10 +9,10 @@ namespace LenovoLegionToolkit.Lib.Services;
 public class CpuEppBoostService(ApplicationSettings settings)
 {
     private static readonly Guid SubProcessorGuid = Guid.Parse("54533251-82be-4824-96c1-47b60b740d00");
-    // Energy Performance Preference (P-cores / primary class)
-    private static readonly Guid PerfEppGuid = Guid.Parse("36687f9e-e3a5-4dbf-b1dc-15eb381c50ef");
-    // Energy Performance Preference Class 1 (heterogeneous E-cores / Zen 5c)
-    private static readonly Guid PerfEpp1Guid = Guid.Parse("36687f9e-e3a5-4dbf-b1dc-15eb381c50f0");
+    // PERFEPP: Energy Performance Preference for efficiency class 0 (the efficient cores, Zen 5c on Ryzen AI 300).
+    private static readonly Guid PerfEppGuid = Guid.Parse("36687f9e-e3a5-4dbf-b1dc-15eb381c6863");
+    // PERFEPP1: Energy Performance Preference for efficiency class 1 (the performant cores, Zen 5).
+    private static readonly Guid PerfEpp1Guid = Guid.Parse("36687f9e-e3a5-4dbf-b1dc-15eb381c6864");
 
     public static uint GetTargetAcEpp(PowerModeState state) => state switch
     {
